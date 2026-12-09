@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BRUME — horreur rétro</title>
+  <meta name="description" content="Jeu d'horreur et d'exploration en 3D façon PlayStation 1, dans le navigateur. Échappe-toi d'une école abandonnée dans la brume.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌫️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div id="hurt" class="hurt" aria-hidden="true"></div>
+
+  <div id="hud" class="hidden">
+    <div id="objective" class="objective"></div>
+    <div class="crosshair" aria-hidden="true"></div>
+    <div id="prompt" class="prompt"></div>
+    <div id="message" class="message"></div>
+    <div class="bottom-left">
+      <div id="status" class="status ok">Bien</div>
+      <div id="batteryBox" class="gauge battery"><span>LAMPE [F]</span><div class="bar"><div id="battery"></div></div></div>
+      <div id="staminaBox" class="gauge stamina"><span>SOUFFLE</span><div class="bar"><div id="stamina"></div></div></div>
+    </div>
+    <ul id="inventory" class="inventory"></ul>
+  </div>
+
+  <div id="title" class="screen">
+    <div class="box">
+      <h1>BRUME</h1>
+      <p class="sub">Une école abandonnée. La nuit. Quelque chose rôde.</p>
+      <button id="startBtn" class="btn">Commencer</button>
+      <div class="help">
+        <p><b>ZQSD</b> (ou WASD) se déplacer · <b>Souris</b> regarder (flèches en secours)</p>
+        <p><b>Maj</b> courir · <b>F</b> lampe torche · <b>E</b> interagir · <b>H</b> se soigner · <b>Échap</b> pause</p>
+        <p class="tip">Casque conseillé. La lumière et le bruit attirent les créatures…</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <div class="box">
+      <h2>PAUSE</h2>
+      <button id="resumeBtn" class="btn">Reprendre</button>
+      <button id="quitBtn" class="btn ghost">Abandonner</button>
+    </div>
+  </div>
+
+  <div id="note" class="screen hidden">
+    <div class="paper">
+      <h3 id="noteTitle"></h3>
+      <div id="noteText"></div>
+      <button id="noteClose" class="close">[E] Fermer</button>
+    </div>
+  </div>
+
+  <div id="dead" class="screen hidden">
+    <div class="box">
+      <h2 class="red">TU N’AS PAS SURVÉCU</h2>
+      <ul id="deadStats" class="stats"></ul>
+      <button id="retryBtn" class="btn">Réessayer</button>
+    </div>
+  </div>
+
+  <div id="win" class="screen hidden">
+    <div class="box">
+      <h2>TU AS FUI LA BRUME</h2>
+      <p class="sub">Derrière toi, le portail se referme. Pour cette fois.</p>
+      <ul id="winStats" class="stats"></ul>
+      <button id="againBtn" class="btn">Rejouer</button>
+    </div>
+  </div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/level.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
