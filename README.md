@@ -45,7 +45,3 @@ js/render.js     dessin de la scène
 js/audio.js      sons générés (Web Audio API)
 js/main.js       boucle, contrôles, interface
 ```
-
-## Lancer le jeu
-
-Ouvre `index.html` dans un navigateur récent, ou publie le dépôt avec **GitHub Pages**. Un casque est conseillé.
